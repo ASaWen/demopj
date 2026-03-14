@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek Calc & Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Calculator Section -->
+        <div id="calculator" class="calculator">
+            <div class="calc-display">
+                <div id="prev-op" class="prev-op"></div>
+                <div id="curr-op" class="curr-op">0</div>
+            </div>
+            <div class="calc-grid">
+                <button class="btn accent" onclick="clearDisplay()">AC</button>
+                <button class="btn accent" onclick="deleteLast()">DEL</button>
+                <button class="btn accent" onclick="appendOp('%')">%</button>
+                <button class="btn operator" onclick="appendOp('÷')">÷</button>
+                
+                <button class="btn" onclick="appendNumber('7')">7</button>
+                <button class="btn" onclick="appendNumber('8')">8</button>
+                <button class="btn" onclick="appendNumber('9')">9</button>
+                <button class="btn operator" onclick="appendOp('×')">×</button>
+                
+                <button class="btn" onclick="appendNumber('4')">4</button>
+                <button class="btn" onclick="appendNumber('5')">5</button>
+                <button class="btn" onclick="appendNumber('6')">6</button>
+                <button class="btn operator" onclick="appendOp('-')">-</button>
+                
+                <button class="btn" onclick="appendNumber('1')">1</button>
+                <button class="btn" onclick="appendNumber('2')">2</button>
+                <button class="btn" onclick="appendNumber('3')">3</button>
+                <button class="btn operator" onclick="appendOp('+')">+</button>
+                
+                <button class="btn span-two" onclick="appendNumber('0')">0</button>
+                <button class="btn" onclick="appendNumber('.')">.</button>
+                <button class="btn operator" id="enter-btn" onclick="calculate()">=</button>
+            </div>
+            <p class="hint">按下 Enter 進入遊戲</p>
+        </div>
+
+        <!-- Snake Game Section -->
+        <div id="game-container" class="game-container hidden">
+            <div class="game-header">
+                <h2>4x4 SNAKE</h2>
+                <div class="score-board">Score: <span id="score">0</span></div>
+            </div>
+            <div id="game-grid" class="game-grid">
+                <!-- 4x4 grid cells will be injected here -->
+            </div>
+            <div id="game-over" class="game-over hidden">
+                <h3>GAME OVER</h3>
+                <button onclick="restartGame()">RESTART</button>
+                <button onclick="backToCalc()">BACK</button>
+            </div>
+            <p class="hint">使用方向鍵移動</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
